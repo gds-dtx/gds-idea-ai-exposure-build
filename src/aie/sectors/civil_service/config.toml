@@ -42,7 +42,8 @@ files = [
     "v2/raw/grid_tasks_scored_ALL_MODELS_wide.parquet",
 ]
 # The two profession_label_files below were uploaded straight to raw/ (2026-11-25) from the
-# original run's Bedrock batch output; they are listed in [raw.notes].
+# original run's Bedrock batch output; they are listed in [raw.notes]. The names must match
+# exactly: the original repo wrote them as `..._out.jsonl`, here they end `.jsonl.out`.
 grid_file = "170426 - UpdatedCivilServiceJobData.csv"
 professions_file = "Matthew Professions.csv"
 new_fields_file = "dsit_full_dept.xlsx"
@@ -82,51 +83,24 @@ by professions.py."""
 kind = "processed"
 note = "PROCESSED, not raw: part 2 of 2 of the same profession classification run."
 
-[raw.notes."canonical_vacancy_dataset.parquet"]
-kind = "processed"
-note = "PROCESSED, not raw: an output of the original gds-idea-ai-exposure pipeline, copied here when v2 was first adopted. Kept for reference; the build does not read it."
-
-[raw.notes."vacancy_weights.parquet"]
-kind = "processed"
-note = "PROCESSED, not raw: an output of the original gds-idea-ai-exposure pipeline, copied here when v2 was first adopted. Kept for reference; the build does not read it."
-
-[raw.notes."vacancy_exposure.parquet"]
-kind = "processed"
-note = "PROCESSED, not raw: an output of the original gds-idea-ai-exposure pipeline, copied here when v2 was first adopted. Kept for reference; the build does not read it."
-
-[raw.notes."vacancy_exposure_metadata.json"]
-kind = "processed"
-note = "PROCESSED, not raw: an output of the original gds-idea-ai-exposure pipeline, copied here when v2 was first adopted. Kept for reference; the build does not read it."
-
 [raw.notes."grid_as_scored.parquet"]
 kind = "processed"
-note = "PROCESSED, not raw: an output of the original gds-idea-ai-exposure pipeline, copied here when v2 was first adopted. Kept for reference; the build does not read it."
+note = """PROCESSED, not raw: an output of the original gds-idea-ai-exposure pipeline (notebook 1a), \
+copied here when v2 was first adopted. Kept for reference; the build does not read it."""
 
 [raw.notes."grid_post_processed_profession_corrected.parquet"]
 kind = "processed"
-note = "PROCESSED, not raw: an output of the original gds-idea-ai-exposure pipeline, copied here when v2 was first adopted. Kept for reference; the build does not read it."
+note = """PROCESSED, not raw: an output of the original gds-idea-ai-exposure pipeline (notebook 1d), \
+copied here when v2 was first adopted. Kept for reference; the build does not read it."""
 
 [raw.notes."grid_tasks_scored_ALL_MODELS_long_w_reasoning.parquet"]
 kind = "processed"
-note = "PROCESSED, not raw: an output of the original gds-idea-ai-exposure pipeline, copied here when v2 was first adopted. Kept for reference; the build does not read it."
+note = """PROCESSED, not raw: an output of the original gds-idea-ai-exposure pipeline (notebook 1b). \
+The only copy of each model's reasoning for every task score, kept because re-making it means \
+repeating the paid LLM runs. Used by the original repo's cross-model disagreement analysis; the \
+build does not read it."""
 
-[raw.notes."salary_lookup.parquet"]
-kind = "processed"
-note = "PROCESSED, not raw: an output of the original gds-idea-ai-exposure pipeline, copied here when v2 was first adopted. Kept for reference; the build does not read it."
-
-[raw.notes."salary_lookup_metadata.json"]
-kind = "processed"
-note = "PROCESSED, not raw: an output of the original gds-idea-ai-exposure pipeline, copied here when v2 was first adopted. Kept for reference; the build does not read it."
-
-[raw.notes."vacancy_weights_metadata.json"]
-kind = "processed"
-note = "PROCESSED, not raw: an output of the original gds-idea-ai-exposure pipeline, copied here when v2 was first adopted. Kept for reference; the build does not read it."
-
-[raw.notes."canonical_vacancy_dataset_metadata.json"]
-kind = "processed"
-note = "PROCESSED, not raw: an output of the original gds-idea-ai-exposure pipeline, copied here when v2 was first adopted. Kept for reference; the build does not read it."
-
-# Civil Service Statistics 2026 tables (data browser), as downloaded on 2026-09-28 by the
+# Civil Service Statistics 2026 tables (data browser), as downloaded on 2026-08-28 by the
 # original pipeline and used for release v2's weights and salaries. Copied into reference/.
 [reference_sources]
 "organisations.csv" = "~/Documents/gds-idea-ai-exposure/data/raw/organisations.csv"
